@@ -1,68 +1,54 @@
-<?php
-/**
- * Homepage: lead story, top stories, secondary strip,
- * per-section grids and the most-read rail.
- */
-get_header();
-
-$lead  = new WP_Query(array('posts_per_page' => 1, 'ignore_sticky_posts' => true, 'no_found_rows' => true));
-$top   = new WP_Query(array('posts_per_page' => 4, 'offset' => 1, 'ignore_sticky_posts' => true, 'no_found_rows' => true));
-$strip = new WP_Query(array('posts_per_page' => 3, 'offset' => 5, 'ignore_sticky_posts' => true, 'no_found_rows' => true));
-?>
-
-<?php if ($lead->have_posts()) : $lead->the_post(); $cat = dp_primary_cat(); ?>
-<section class="hero"><div class="wrap hero-grid">
-  <div class="lead-text">
-    <?php if ($cat) : ?><span class="kicker"><?php echo esc_html($cat->name); ?></span><?php endif; ?>
-    <a href="<?php the_permalink(); ?>"><h1><?php the_title(); ?></h1></a>
-    <p class="summary"><?php echo esc_html(get_the_excerpt()); ?></p>
-    <div class="meta"><?php echo dp_pub_date(); ?> <span style="color:#ccc">&nbsp;|&nbsp;</span> <?php echo $cat ? esc_html($cat->name) : ''; ?></div>
+<?php get_header(); ?>
+<section class="hero"><div class="wrap">
+  <span class="kicker">Checked daily</span>
+  <h1>Game codes, settings and tools that actually help</h1>
+  <p class="summary">Working redeem codes for the games you play, sensitivity settings matched to your phone and grip, and free tools — every page date-stamped with honest notes on what we verified and what we could not.</p>
+  <div class="hero-cta">
+    <?php $ff = get_page_by_path('free-fire-redeem-codes'); if ($ff) : ?><a class="btn" href="<?php echo esc_url(get_permalink($ff)); ?>">Free Fire codes</a><?php endif; ?>
+    <?php $rb = get_page_by_path('roblox-codes'); if ($rb) : ?><a class="btn btn-ghost" href="<?php echo esc_url(get_permalink($rb)); ?>">Roblox codes</a><?php endif; ?>
+    <?php $sc = get_page_by_path('tools/sensitivity-calculator'); if ($sc) : ?><a class="btn btn-ghost" href="<?php echo esc_url(get_permalink($sc)); ?>">Sensitivity calculator</a><?php endif; ?>
   </div>
-  <a class="lead-img" href="<?php the_permalink(); ?>"><?php echo dp_card_img(null, '', 'fetchpriority="high"', true); ?></a>
-  <?php if ($top->have_posts()) : ?>
-  <div class="top-stories">
-    <h2><?php esc_html_e('Top stories', 'daily-pulse'); ?></h2>
-    <ol>
-      <?php $i = 0; while ($top->have_posts()) : $top->the_post(); $i++; ?>
-      <li><a href="<?php the_permalink(); ?>"><span class="n"><?php echo (int) $i; ?></span><?php the_title(); ?></a></li>
-      <?php endwhile; ?>
-    </ol>
-  </div>
-  <?php endif; ?>
 </div></section>
-<?php wp_reset_postdata(); endif; ?>
 
-<?php if ($strip->have_posts()) : ?>
-<div class="wrap"><div class="strip">
-  <?php while ($strip->have_posts()) : $strip->the_post(); echo dp_card(); endwhile; wp_reset_postdata(); ?>
-</div></div>
-<?php endif; ?>
-
-<div class="wrap cols"><div>
-  <?php foreach (DP_SECTIONS as $slug) :
-    $cat = get_category_by_slug($slug);
-    if (!$cat) continue;
-    $q = new WP_Query(array('cat' => $cat->term_id, 'posts_per_page' => 4, 'ignore_sticky_posts' => true, 'no_found_rows' => true));
-    if (!$q->have_posts()) continue;
-  ?>
+<div class="wrap">
   <section class="sec">
-    <div class="sec-head">
-      <h2 class="sec-title"><span class="bar"></span><?php echo esc_html($cat->name); ?></h2>
-      <a class="more" href="<?php echo esc_url(get_category_link($cat)); ?>"><?php printf(esc_html__('More %s', 'daily-pulse'), esc_html($cat->name)); ?></a>
-    </div>
-    <div class="grid4">
-      <?php while ($q->have_posts()) : $q->the_post(); echo dp_card(); endwhile; wp_reset_postdata(); ?>
+    <h2 class="sec-title"><span class="bar"></span>Redeem codes</h2>
+    <div class="grid">
+      <?php
+      dp_page_card('free-fire-redeem-codes', 'Free Fire', 'Daily redeem codes with region and expiry caveats, plus how to claim them safely.');
+      dp_page_card('roblox-codes', 'Roblox', 'Working codes for Blox Fruits, Grow a Garden, Fisch and more top games.');
+      dp_page_card('genshin-impact-codes', 'Genshin Impact', 'Active codes for Primogems and Mora, with expiry dates and redemption steps.');
+      dp_page_card('honkai-star-rail-codes', 'Honkai: Star Rail', 'Stellar Jade codes checked daily, including livestream batches.');
+      dp_page_card('wuthering-waves-codes', 'Wuthering Waves', 'Astrite codes and exactly where to redeem them in game.');
+      dp_page_card('codes', 'All codes', 'Every codes page on OGamei in one place.');
+      ?>
     </div>
   </section>
-  <?php endforeach; ?>
-</div>
-<aside class="rail"><div class="rail-box">
-  <h2><?php esc_html_e('Most read', 'daily-pulse'); ?></h2>
-  <ol>
-    <?php $mr = dp_most_read(5); while ($mr->have_posts()) : $mr->the_post(); ?>
-    <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
-    <?php endwhile; wp_reset_postdata(); ?>
-  </ol>
-</div></aside></div>
 
+  <section class="sec">
+    <h2 class="sec-title"><span class="bar"></span>Guides and settings</h2>
+    <div class="grid">
+      <?php
+      dp_page_card('pubg-mobile-sensitivity-settings', 'PUBG Mobile', 'Camera, ADS and gyro settings by phone class and finger style, with import codes.');
+      dp_page_card('guides', 'All guides', 'Settings and how-to guides for mobile games.');
+      ?>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title"><span class="bar"></span>Free tools</h2>
+    <div class="grid">
+      <?php
+      dp_page_card('tools/sensitivity-calculator', 'Tool', 'Build a PUBG, Free Fire or COD Mobile sensitivity profile for your device and grip.');
+      dp_page_card('tools/stylish-name-generator', 'Tool', 'Stylish gaming names with symbols, ready to copy into your game.');
+      dp_page_card('tools', 'All tools', 'Every free OGamei tool in one place.');
+      ?>
+    </div>
+  </section>
+
+  <section class="sec trust">
+    <h2 class="sec-title"><span class="bar"></span>How we check</h2>
+    <p>Codes pages are cross-checked against reputable trackers and official announcements every day, and each page shows its last-checked date. We say plainly when a code has not been redeem-tested on a live account. We never publish diamond, Robux or Primogem "generators" — those are scams, and official codes are the only legitimate free route.</p>
+  </section>
+</div>
 <?php get_footer(); ?>
