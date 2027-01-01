@@ -4,7 +4,7 @@
  * Lean by design: no frameworks, no jQuery, no page builders.
  */
 if (!defined('ABSPATH')) exit;
-define('DP_VERSION', '2.0.0');
+define('DP_VERSION', '2.0.1');
 
 add_action('after_setup_theme', 'dp_setup');
 function dp_setup() {
