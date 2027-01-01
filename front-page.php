@@ -20,6 +20,8 @@
       dp_page_card('genshin-impact-codes', 'Genshin Impact', 'Active codes for Primogems and Mora, with expiry dates and redemption steps.');
       dp_page_card('honkai-star-rail-codes', 'Honkai: Star Rail', 'Stellar Jade codes checked daily, including livestream batches.');
       dp_page_card('wuthering-waves-codes', 'Wuthering Waves', 'Astrite codes and exactly where to redeem them in game.');
+      dp_page_card('zenless-zone-zero-codes', 'Zenless Zone Zero', 'Polychrome codes checked daily, including livestream batches.');
+      dp_page_card('whiteout-survival-gift-codes', 'Whiteout Survival', 'Gift codes with working and disputed codes labelled honestly.');
       dp_page_card('codes', 'All codes', 'Every codes page on OGamei in one place.');
       ?>
     </div>
@@ -30,6 +32,7 @@
     <div class="grid">
       <?php
       dp_page_card('pubg-mobile-sensitivity-settings', 'PUBG Mobile', 'Camera, ADS and gyro settings by phone class and finger style, with import codes.');
+      dp_page_card('free-fire-sensitivity-settings', 'Free Fire', 'Headshot sensitivity settings by play style and phone class, with fine-tuning steps.');
       dp_page_card('guides', 'All guides', 'Settings and how-to guides for mobile games.');
       ?>
     </div>
